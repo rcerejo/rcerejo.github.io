@@ -107,3 +107,6 @@ body.light .experience .inspire-image{filter:brightness(0) saturate(100%) invert
 .experience .inspire-image{width:64px!important;height:64px!important;max-width:64px!important;padding:5px!important;background:var(--panel)!important;filter:none!important}@media(max-width:700px){.experience .inspire-image{width:52px!important;height:52px!important;max-width:52px!important}}
 
 body.light .experience .inspire-image{filter:none!important;background:var(--panel)!important}
+
+.experience .inspire-image{border-color:transparent!important;background:transparent!important}
+body.light .experience .inspire-image{border-color:transparent!important;background:transparent!important}

@@ -15,19 +15,28 @@
 <p class="case-kicker">analysis · recommendation systems</p>
 <h1>User Disengagement & Personalization</h1>
 <p class="case-subtitle">Understanding return behavior in a short-video feed</p>
-<div class="case-meta"><span>data science</span><span>recommendation</span><span>experimentation</span></div>
-<p>Which viewing behaviors predict whether users return, and can personalization improve the recommendations they receive? This analysis uses the public KuaiRand-Pure dataset of anonymized Kuaishou video exposures and engagement signals to study retention risk and offline recommendation quality.</p>
+<div class="case-meta"><span>data science</span><span>product analytics</span><span>recommendation</span><span>experimentation</span></div>
+<p>Which viewing behaviors predict whether users return, and can personalization improve the recommendations they receive? This analysis combines cohort retention analysis, disengagement-risk modeling, offline recommendation evaluation, and experiment design using the public KuaiRand-Pure dataset.</p>
+<h2>Product question and business motivation</h2>
+<p>A short-video feed has two connected product problems: identifying users whose activity is declining, and serving recommendations that are relevant enough to bring them back. The analysis separates what is descriptive, what is predictive, and what would require a randomized experiment before it could be called impact.</p>
+<h2>Data and analytical pipeline</h2>
+<p>The project analyzes 26,210 users from anonymized Kuaishou exposure and engagement logs. The workflow audits the data, builds early-period behavioral features, creates a later-return label, trains risk models, evaluates popularity and SVD recommenders, and ends with a proposed user-level A/B test.</p>
+<div class="metric-grid"><div class="metric"><strong>26,210</strong><span>early-period users</span></div><div class="metric"><strong>4.6%</strong><span>observed disengagement rate</span></div><div class="metric"><strong>0.867</strong><span>random forest ROC-AUC</span></div><div class="metric"><strong>22.7%</strong><span>SVD Hit Rate@10</span></div></div>
 <h2>Retention and disengagement risk</h2>
-<p>I built early-behavior features from recency, frequency, watch intensity, and content diversity, then defined disengagement as having no recorded event in the later standard logs. The analysis covered 26,210 users and compared logistic regression, random forest, and histogram gradient boosting on a stratified holdout.</p>
-<div class="finding"><p><strong>A random forest reached 0.867 ROC-AUC and 0.233 average precision against a 0.046 prevalence baseline.</strong> Flagging the highest-risk 10% captured 50.7% of disengaged users at 23.2% precision.</p></div>
-<h2>Personalization and recommendation quality</h2>
-<p>I compared popularity-based recommendations with SVD matrix factorization trained on early positive interactions, then evaluated ranking quality against later positive interactions and across early-activity groups.</p>
-<div class="finding"><p><strong>SVD personalization increased Hit Rate@10 from 17.6% to 22.7% and NDCG@10 from 0.0368 to 0.0431.</strong> Gains were strongest among users with more early activity.</p></div>
-<h2>Proposed experiment</h2>
-<p>The next step is a user-level A/B test for elevated-risk users with enough interaction history. The primary outcome would be seven-day return, with negative feedback and content concentration monitored as guardrails.</p>
-<h2>How to interpret the results</h2>
-<p>Non-return is a proxy for disengagement within the dataset window. The risk model needs validation across future calendar windows, and offline ranking scores reflect which videos users had an opportunity to see and engage with. Users were not assigned to the proposed personalized feed, so its causal effect on retention remains unmeasured.</p>
+<p>Disengagement is defined as having no recorded event in the later standard logs. Features use early behavior only: recency, event frequency, watch intensity, activity change, unique videos and authors, and content diversity.</p>
+<div class="finding"><p><strong>Early activity was strongly associated with observed return:</strong> 85.8% of users in the lowest early-activity quartile reappeared in later standard logs, compared with 99.8% in the highest quartile.</p><p>A random forest reached 0.233 average precision against a 0.046 prevalence baseline. Flagging the highest-risk 10% captured 50.7% of disengaged users at 23.2% precision.</p></div>
+<h2>Recommendation modeling</h2>
+<p>I compared a popularity baseline with SVD matrix factorization trained on early positive interactions and evaluated both against later positive interactions. The evaluation is offline and exposure-dependent: it measures ranking against events users actually had the opportunity to engage with.</p>
+<div class="finding"><p><strong>SVD personalization improved Hit Rate@10 from 17.6% to 22.7% and NDCG@10 from 0.0368 to 0.0431.</strong> Gains were strongest for users with more early activity and weakest for low-history users.</p></div>
+<h2>What the data can—and cannot—claim</h2>
+<ul><li><strong>Descriptive:</strong> standard recommendation logs had higher engagement than random exposure logs, and low-activity users returned less often.</li><li><strong>Predictive:</strong> behavioral features can rank users by observed disengagement risk.</li><li><strong>Not causal:</strong> the dataset did not randomly assign users to the proposed personalized feed, so offline lift does not prove a retention effect.</li></ul>
+<h2>Recommended experiment</h2>
+<p>The next step is a segment-aware user-level A/B test. Users with enough history and elevated risk can receive collaborative-filtering personalization; low-history users should receive a hybrid cold-start strategy combining popularity, exploration, and content signals.</p>
+<p>The primary outcome should be seven-day observed return. Secondary metrics include long-view rate, watch time, sessions per user, Hit Rate@K, and NDCG@K. Guardrails should include short views, exits, content concentration, and feed latency.</p>
+<h2>Limitations and future work</h2>
+<p>Non-return is a proxy for disengagement, not confirmed account deletion. Missing interactions are not true dislikes, standard logs reflect the production recommender, and fully disengaged users cannot be evaluated with future-positive recommendation metrics. The project should next validate the risk model across future calendar windows, add richer impression logging, test cold-start methods, and run the randomized experiment.</p>
 <h2>Research materials</h2>
-<div class="case-links"><a href="https://github.com/rcerejo/user-disengagement-personalization" target="_blank" rel="noreferrer">repository ↗</a><a href="https://github.com/rcerejo/user-disengagement-personalization/blob/main/reports/final_report.md" target="_blank" rel="noreferrer">product report ↗</a><a href="https://github.com/rcerejo/user-disengagement-personalization/tree/main/notebooks" target="_blank" rel="noreferrer">notebooks ↗</a></div>
+<p>The repository includes the product report, analysis notebooks, methodology, metric definitions, modeling decisions, and limitations.</p>
+<div class="case-links"><a href="https://github.com/rcerejo/user-disengagement-personalization" target="_blank" rel="noreferrer">repository ↗</a><a href="https://github.com/rcerejo/user-disengagement-personalization/blob/main/reports/final_report.md" target="_blank" rel="noreferrer">product report ↗</a><a href="https://github.com/rcerejo/user-disengagement-personalization/tree/main/notebooks" target="_blank" rel="noreferrer">notebooks ↗</a><a href="https://github.com/rcerejo/user-disengagement-personalization/tree/main/docs" target="_blank" rel="noreferrer">methodology ↗</a></div>
 </main><script src="script.js"></script>
 </body></html>

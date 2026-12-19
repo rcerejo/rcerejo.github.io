@@ -58,3 +58,20 @@
  .experience-header{grid-template-columns:64px minmax(0,1fr) 155px;column-gap:18px}
  .experience-info h3{white-space:normal}
 }
+
+/* Final experience geometry */
+.experience-list{display:flex;flex-direction:column;gap:20px;width:100%;max-width:none}
+.experience{display:block!important;width:100%!important}
+.experience-header{display:grid!important;grid-template-columns:64px minmax(0,1fr) max-content!important;grid-template-areas:"logo info date"!important;align-items:start!important;gap:0 20px!important}
+.experience-header>.company-logo-image{grid-area:logo}
+.experience-header>.experience-info{grid-area:info;min-width:0!important}
+.experience-header>.experience-date{grid-area:date;min-width:145px}
+.experience-description{grid-column:1 / -1!important}
+.experience-info h3{font-size:1rem;line-height:1.25;white-space:nowrap}
+.experience-info .company-name,.experience-info .experience-team{white-space:nowrap}
+@media(max-width:700px){
+ .experience-header{grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"logo info" "logo date"!important;column-gap:16px!important;row-gap:8px!important}
+ .experience-header>.experience-date{grid-area:date;min-width:0;justify-self:start!important;white-space:normal}
+ .experience-info h3,.experience-info .company-name,.experience-info .experience-team{white-space:normal}
+ .experience-description{margin-top:18px!important}
+}

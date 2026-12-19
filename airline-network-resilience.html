@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Airline Network Resilience — stochastic simulation and airline schedule optimization by Roshan Cerejo." />
+  <title>Airline Network Resilience — Roshan Cerejo</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <style>
+    .case-study{max-width:820px;margin:0 auto;padding:70px 0 100px}.case-kicker{color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}.case-study h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;letter-spacing:-.07em;margin:18px 0 12px}.case-subtitle{font-size:1.1rem;color:var(--muted);margin:0 0 24px}.case-meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--warm);font-size:.75rem;margin-bottom:42px}.case-study h2{font-size:1.35rem;margin:58px 0 14px;border-top:1px solid var(--line);padding-top:24px}.case-study h3{font-size:1rem;margin:28px 0 8px}.case-study p,.case-study li{color:var(--muted);line-height:1.75}.case-study ul{padding-left:22px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}.metric{background:var(--panel);padding:17px;border:1px solid var(--line)}.metric strong{display:block;color:var(--text);font-size:1.15rem}.metric span{color:var(--muted);font-size:.7rem}.finding{border-left:3px solid var(--warm);background:var(--panel);padding:22px;margin:28px 0}.finding strong{color:var(--text)}.figure{margin:30px 0}.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}.figure figcaption{color:var(--muted);font-size:.72rem;margin-top:9px}.case-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}.case-links a{color:var(--accent)}@media(max-width:650px){.case-study{padding:45px 0 70px}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="site-header shell"><a class="brand" href="index.html">rc<span>.</span></a><nav aria-label="Primary navigation"><a href="index.html#about">about</a><a href="index.html#experience">experience</a><a href="index.html#projects">projects</a><a href="index.html#analysis">analysis</a><a href="https://github.com/rcerejo" target="_blank" rel="noreferrer">github ↗</a></nav><button class="theme-toggle" type="button" aria-label="Toggle color theme">◐</button></header>
+  <main class="shell case-study">
+    <p class="case-kicker">analysis · featured research</p>
+    <h1>Airline Network Resilience</h1>
+    <p class="case-subtitle">Stochastic Simulation and Airline Schedule Optimization</p>
+    <div class="case-meta"><span>operations research</span><span>decision science</span><span>data science</span></div>
+    <p>A large-scale investigation into cascading airline delays and whether redistributing aircraft turnaround buffers improves actual operational performance—or merely changes reported punctuality.</p>
+    <div class="metric-grid"><div class="metric"><strong>39.6M</strong><span>domestic flight records</span></div><div class="metric"><strong>28.5M</strong><span>reconstructed aircraft linkages</span></div><div class="metric"><strong>70</strong><span>months of history</span></div><div class="metric"><strong>30</strong><span>major airports with weather coverage</span></div></div>
+    <h2>Research question and business motivation</h2>
+    <p>When existing turnaround slack is redistributed, does an airline actually move aircraft earlier through a disrupted network, or does it mainly move the reference timetable used to measure lateness? The question matters because a better punctuality statistic is not automatically a better operating outcome.</p>
+    <h2>Data and scalable engineering pipeline</h2>
+    <p>The study uses 39,575,136 BTS Reporting Carrier On-Time Performance records across 70 verified months, with airport metadata and weather coverage for 30 major airports. The pipeline validates monthly archives, records source hashes, builds partitioned summaries, and processes large tables with a reproducible Python workflow.</p>
+    <h2>Aircraft rotation reconstruction</h2>
+    <p>Observed tail assignments are linked into completed UTC tail-day chains, producing 28.5 million reconstructed aircraft flight linkages. The model preserves rotation endpoints, scheduled block times, and total turnaround buffer while separating original-clock events from retimed schedule labels.</p>
+    <figure class="figure"><img src="https://raw.githubusercontent.com/rcerejo/airline-network-resilience/main/research/assets/phase3-propagation.png" alt="Delay propagation through reconstructed aircraft rotations" /><figcaption>Delay propagation through reconstructed aircraft rotations.</figcaption></figure>
+    <h2>Stochastic simulation methodology</h2>
+    <p>The simulator samples historical donor structures, shared airport-hour disturbance factors, and within-rotation donor blocks. It evaluates the same schedule shifts under absolute-clock, midpoint, and schedule-relative readiness assumptions. The midpoint is a sensitivity assumption, not something historical observations can identify.</p>
+    <figure class="figure"><img src="https://raw.githubusercontent.com/rcerejo/airline-network-resilience/main/research/assets/final-clock-response.png" alt="Reported lateness and actual-clock outcomes under different readiness assumptions" /><figcaption>Reported lateness and actual-clock outcomes under different readiness assumptions.</figcaption></figure>
+    <h2>Mathematical optimization and constraints</h2>
+    <p>Each rotation is solved with an expected-delay linear program. Interior schedule shifts are bounded at 15 minutes in either direction; first and last shifts remain fixed; minimum ground-time feasibility is preserved; and the sum of buffer changes is zero. Uniform retiming and targeted rollout policies provide comparison baselines.</p>
+    <figure class="figure"><img src="https://raw.githubusercontent.com/rcerejo/airline-network-resilience/main/research/assets/phase3-airport-exposure.png" alt="Airport exposure analysis from the research experiment" /><figcaption>Airport exposure and network-level operating context.</figcaption></figure>
+    <h2>Calibration and historical validation</h2>
+    <p>Donor structures are selected using a 2024 rehearsal and scored on a frozen 2025 validation cohort. The shared airport-hour correlation proxy is estimated from training data and compared against held-out residual ratios. Calibration improves for some carriers, but Delta and United remain outside the aggregate gate, limiting the interpretation of small policy differences.</p>
+    <figure class="figure"><img src="https://raw.githubusercontent.com/rcerejo/airline-network-resilience/main/research/assets/final-calibration.png" alt="Carrier calibration before and after training-only donor selection" /><figcaption>Carrier calibration before and after training-only donor selection.</figcaption></figure>
+    <h2>Final experimental finding</h2>
+    <div class="finding"><p><strong>Under the midpoint readiness assumption, schedule retiming reduced reported departure delay by 1.12 minutes per flight while moving actual arrivals 3.77 minutes later.</strong></p><p>These are simulated counterfactual results—not verified real-world airline improvements. The result demonstrates why punctuality metrics must be paired with actual-clock aircraft outcomes.</p></div>
+    <figure class="figure"><img src="https://raw.githubusercontent.com/rcerejo/airline-network-resilience/main/research/assets/final-targeting.png" alt="Conditional weekly completion intervals under rollout strategies" /><figcaption>Conditional weekly completion intervals under rollout strategies.</figcaption></figure>
+    <h2>Limitations and future work</h2>
+    <p>BTS does not expose crew, gate, maintenance, passenger-connection, aircraft-swap, or all ATC mechanisms. Tail numbers are observed assignments rather than planned rotations. The simulator and optimizer therefore estimate a documented counterfactual, not a causal effect. Future work should test a temporal holdout, model richer resource coupling, and evaluate policies designed for objectives beyond lateness minimization.</p>
+    <h2>Research materials</h2>
+    <p>The repository contains the reproducible implementation, final report, protocol, experiment scripts, and figures.</p>
+    <div class="case-links"><a href="https://github.com/rcerejo/airline-network-resilience" target="_blank" rel="noreferrer">repository ↗</a><a href="https://github.com/rcerejo/airline-network-resilience/blob/main/research/final_report.md" target="_blank" rel="noreferrer">final report ↗</a><a href="https://github.com/rcerejo/airline-network-resilience/blob/main/research/final_protocol.md" target="_blank" rel="noreferrer">final protocol ↗</a></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

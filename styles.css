@@ -27,3 +27,5 @@
 @media(max-width:650px){.case-study{padding:45px 0 70px}.metric-grid{grid-template-columns:repeat(2,1fr)}.data-table{display:block;overflow-x:auto;white-space:nowrap}.figure img{max-width:100%}}
 
 .company-name{color:var(--text);font-size:.9rem;font-weight:700;margin:0 0 10px}.experience h3{margin:0 0 6px}.experience-team{color:var(--muted)!important;font-size:.75rem!important;margin:0 0 10px!important}
+
+.education-line{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:.78rem}.education-school{color:var(--warm)}.interests-list{display:flex;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.interests-list span::before{content:"·";color:var(--accent);margin-right:8px}@media(max-width:650px){.education-line{display:block}.education-line span{display:block;margin-top:7px}}

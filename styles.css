@@ -34,3 +34,27 @@
 
 .experience-header{display:flex;align-items:flex-start;gap:22px}.experience-info{flex:1;min-width:0}.experience-info h3{margin:0 0 7px}.experience-info .company-name{margin:0 0 5px}.experience-info .experience-team{margin:0!important}.experience-date{margin-left:auto;color:var(--muted);font-size:.72rem;white-space:nowrap;padding-top:3px}.experience-date span{color:var(--warm);margin-right:5px}.experience-date em{display:block;color:var(--warm);font-style:normal;font-size:.65rem;margin-top:7px;text-align:right}.experience-description{margin:18px 0 0!important;line-height:1.65!important}.experience .company-logo-image{width:64px;height:64px;flex:0 0 64px;max-width:none;object-position:center;margin:0;object-fit:contain}.experience .amazon-image{padding:9px;background:#fff;border-radius:5px;box-sizing:border-box}.experience .capital-one-image,.experience .delta-image,.experience .inspire-image{padding:5px;box-sizing:border-box}
 @media(max-width:650px){.experience-header{gap:15px;flex-wrap:wrap}.experience .company-logo-image{width:52px;height:52px;flex-basis:52px}.experience-info{flex:1}.experience-date{order:3;width:100%;margin-left:67px;padding-top:0}.experience-date em{display:inline;margin-left:8px}.experience-description{margin-top:16px!important}}
+
+/* Experience card layout correction */
+.experience{display:block!important;width:100%;box-sizing:border-box;padding:26px 28px!important;min-height:0!important}
+.experience-header{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;align-items:start;column-gap:22px;width:100%}
+.experience-info{min-width:0;width:auto}
+.experience-info h3{white-space:nowrap;overflow:visible;margin:0 0 7px}
+.experience-info .company-name,.experience-info .experience-team{white-space:nowrap;overflow:visible}
+.experience-date{grid-column:3;grid-row:1;justify-self:end;text-align:right;white-space:nowrap;margin:0;padding-top:3px}
+.experience-description{display:block!important;width:100%;margin:18px 0 0!important;line-height:1.65!important}
+.experience .company-logo-image{width:64px!important;height:64px!important;min-width:64px;max-width:64px!important;flex:none;object-fit:contain;object-position:center;margin:0;background:var(--panel);padding:7px;box-sizing:border-box;border:1px solid var(--line);border-radius:6px}
+.experience .amazon-image{background:#fff;padding:10px}.experience .capital-one-image{padding:4px}.experience .delta-image{padding:8px}.experience .inspire-image{padding:8px}
+@media(max-width:700px){
+ .experience{padding:22px 20px!important}
+ .experience-header{grid-template-columns:52px minmax(0,1fr);column-gap:16px;row-gap:10px}
+ .experience .company-logo-image{width:52px!important;height:52px!important;min-width:52px;max-width:52px!important}
+ .experience-info h3,.experience-info .company-name,.experience-info .experience-team{white-space:normal}
+ .experience-date{grid-column:2;grid-row:2;justify-self:start;text-align:left;padding:0;margin:0}
+ .experience-date em{display:inline;margin-left:8px}
+ .experience-description{margin-top:17px!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .experience-header{grid-template-columns:64px minmax(0,1fr) 155px;column-gap:18px}
+ .experience-info h3{white-space:normal}
+}

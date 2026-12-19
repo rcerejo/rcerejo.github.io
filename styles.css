@@ -75,3 +75,24 @@
  .experience-info h3,.experience-info .company-name,.experience-info .experience-team{white-space:normal}
  .experience-description{margin-top:18px!important}
 }
+
+/* Final portfolio polish */
+.hero{padding:80px 0 76px}
+.lede{max-width:650px;font-size:1.12rem;line-height:1.65}
+.meta-line{margin-top:28px}
+.education-line{margin-top:14px;gap:16px;line-height:1.5}
+.education-line .education-school{color:var(--warm)}
+.experience-list{display:flex;flex-direction:column;gap:20px;width:100%;max-width:none}
+.experience{display:block!important;width:100%!important;padding:26px 28px!important;min-height:0!important}
+.experience-header{display:grid!important;grid-template-columns:64px minmax(0,1fr) max-content!important;grid-template-areas:"logo info date"!important;align-items:start!important;gap:0 20px!important;width:100%}
+.experience-header>.company-logo-image{grid-area:logo}
+.experience-header>.experience-info{grid-area:info;min-width:0!important}
+.experience-header>.experience-date{grid-area:date;min-width:145px;justify-self:end;text-align:right;white-space:nowrap}
+.experience-info h3{font-size:1rem;line-height:1.3;white-space:nowrap;margin:0 0 7px}
+.experience-info .company-name{color:var(--text)!important;font-size:.8rem!important;margin:0 0 4px!important;white-space:nowrap}
+.experience-info .experience-team{color:var(--muted)!important;font-size:.78rem!important;margin:0!important;white-space:nowrap}
+.experience-description{display:block!important;width:100%!important;color:var(--muted)!important;font-size:.84rem!important;line-height:1.65!important;margin:18px 0 0!important}
+.experience .company-logo-image{width:64px!important;height:64px!important;min-width:64px;max-width:64px!important;object-fit:contain;object-position:center;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-sizing:border-box}
+.experience .amazon-image{background:#fff;padding:10px}.experience .capital-one-image{background:#fff;padding:4px}.experience .delta-image{padding:8px}.experience .inspire-image{padding:8px}
+.experience-date{color:var(--muted);font-size:.72rem}.experience-date span{color:var(--warm)}.experience-date em{color:var(--warm);font-style:normal;font-size:.68rem}
+@media(max-width:700px){.hero{padding:62px 0 58px}.site-header nav{gap:10px;flex-wrap:wrap}.experience{padding:22px 20px!important}.experience-header{grid-template-columns:52px minmax(0,1fr)!important;grid-template-areas:"logo info" "logo date"!important;gap:0 16px!important}.experience .company-logo-image{width:52px!important;height:52px!important;min-width:52px;max-width:52px!important}.experience-info h3,.experience-info .company-name,.experience-info .experience-team{white-space:normal}.experience-header>.experience-date{grid-area:date;min-width:0;justify-self:start;text-align:left;white-space:normal;margin-top:8px}.experience-date em{display:inline;margin-left:8px}.experience-description{margin-top:18px!important}.education-line{display:block}.education-line span{display:block;margin-top:6px}}

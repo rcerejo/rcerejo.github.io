@@ -112,3 +112,6 @@ body.light .experience .inspire-image{filter:none!important;background:var(--pan
 body.light .experience .inspire-image{border-color:transparent!important;background:transparent!important}
 
 .experience .inspire-image{width:64px!important;height:64px!important;max-width:64px!important;object-fit:cover!important;padding:0!important;border-radius:6px!important;border:0!important;background:transparent!important;filter:none!important}@media(max-width:700px){.experience .inspire-image{width:52px!important;height:52px!important;max-width:52px!important}}
+
+.experience .inspire-image{width:64px;height:64px;min-width:64px;max-width:64px;flex:0 0 64px;padding:0;margin:0;object-fit:cover;object-position:center;border:0;border-radius:6px;background:transparent;filter:none;box-sizing:border-box}
+@media(max-width:700px){.experience .inspire-image{width:52px;height:52px;min-width:52px;max-width:52px;flex-basis:52px}}

@@ -1,6 +1,6 @@
 # Roshan Cerejo’s Portfolio
 
-A static portfolio for Roshan Cerejo’s work in data engineering, data science, and product analytics. The site covers internship experience, three software projects, and four applied research write-ups.
+A static portfolio for Roshan Cerejo’s work in data engineering, data science, and product analytics. The site covers internship experience, three software projects, and five applied research write-ups.
 
 [Open the live portfolio](https://rcerejo.github.io/)
 
@@ -14,6 +14,7 @@ A static portfolio for Roshan Cerejo’s work in data engineering, data science,
 
 ## Research write-ups
 
+- [Do prediction markets see Fed uncertainty coming?](https://rcerejo.github.io/fed-uncertainty-prediction-markets.html) tests four years of Kalshi trades against Treasury volatility.
 - [Where Georgia Tech’s drives broke down](https://rcerejo.github.io/georgia-tech-drives-2026.html) compares every 2026 Georgia Tech drive with expected results for similar FBS drives.
 - [Airline network resilience](https://rcerejo.github.io/airline-network-resilience.html) compares reported punctuality with simulated aircraft movement after schedule retiming.
 - [User disengagement and personalization](https://rcerejo.github.io/user-disengagement-personalization.html) studies non-return, offline recommendation quality, and a proposed retention experiment.

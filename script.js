@@ -1,3 +1,4 @@
 const toggle=document.querySelector('.theme-toggle');
-toggle.addEventListener('click',()=>{document.body.classList.toggle('light');toggle.textContent=document.body.classList.contains('light')?'◑':'◐';});
-
+const showIcon=()=>{toggle.textContent=document.body.classList.contains('light')?'◑':'◐';};
+showIcon();
+toggle.addEventListener('click',()=>{const light=document.body.classList.toggle('light');showIcon();try{localStorage.setItem('theme',light?'light':'dark');}catch(e){}});
